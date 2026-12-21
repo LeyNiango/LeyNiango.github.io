@@ -1,73 +1,466 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My First Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeyNiango | Two Sides, One Identity</title>
 
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #111827;
-            color: white;
-            text-align: center;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header {
-            padding: 25px;
-            background: #1f2937;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
+    min-height: 100vh;
+}
 
-        main {
-            padding: 100px 20px;
-        }
+button {
+    font: inherit;
+}
 
-        h1 {
-            color: #a78bfa;
-            font-size: 42px;
-        }
+.landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 7%;
+    text-align: center;
+    transition: opacity .5s, transform .5s;
+}
 
-        p {
-            color: #d1d5db;
-            font-size: 18px;
-        }
+.brand {
+    font-size: clamp(36px, 6vw, 65px);
+    letter-spacing: 5px;
+    font-weight: 800;
+}
 
-        button {
-            background: #7c3aed;
-            color: white;
-            border: none;
-            padding: 14px 25px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+.subtitle {
+    color: #9ca3af;
+    margin-top: 12px;
+    margin-bottom: 55px;
+    letter-spacing: 2px;
+}
 
-        footer {
-            padding: 20px;
-            color: #9ca3af;
-        }
-    </style>
+.panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1050px;
+}
+
+.panel {
+    min-height: 370px;
+    border: 1px solid #ffffff20;
+    border-radius: 20px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .35s, border .35s, box-shadow .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.professional {
+    background: linear-gradient(145deg, #142b4a, #0c1426);
+}
+
+.gaming {
+    background: linear-gradient(145deg, #38205c, #130e25);
+}
+
+.panel:hover,
+.panel:focus-visible {
+    transform: translateY(-10px);
+    outline: none;
+}
+
+.professional:hover,
+.professional:focus-visible {
+    border-color: #60a5fa;
+    box-shadow: 0 15px 50px #2563eb30;
+}
+
+.gaming:hover,
+.gaming:focus-visible {
+    border-color: #c084fc;
+    box-shadow: 0 15px 50px #9333ea30;
+}
+
+.number {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #a5b4fc;
+    margin-bottom: 15px;
+}
+
+.panel h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin-bottom: 12px;
+}
+
+.panel p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.keyword {
+    margin-top: 25px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: .35s;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.panel:hover .keyword,
+.panel:focus-visible .keyword {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.enter {
+    margin-top: 22px;
+    padding: 12px 20px;
+    border: 1px solid #ffffff60;
+    border-radius: 30px;
+    color: white;
+    background: #ffffff10;
+}
+
+.panel:hover .enter {
+    background: #ffffff20;
+}
+
+footer {
+    margin-top: 50px;
+    color: #64748b;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Identity pages */
+
+.profile {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 8%;
+    animation: appear .6s ease;
+}
+
+.profile.active {
+    display: block;
+}
+
+.professional-page {
+    background: linear-gradient(140deg, #101e35, #080b14);
+}
+
+.gaming-page {
+    background: linear-gradient(140deg, #25143d, #080b14);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back {
+    background: transparent;
+    color: white;
+    border: 1px solid #ffffff50;
+    border-radius: 30px;
+    padding: 11px 20px;
+    cursor: pointer;
+    margin-bottom: 70px;
+}
+
+.profile h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin-bottom: 15px;
+}
+
+.profile .intro {
+    color: #cbd5e1;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.profile-content {
+    margin-top: 65px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.info-card {
+    background: #ffffff0c;
+    border: 1px solid #ffffff20;
+    padding: 28px;
+    border-radius: 15px;
+}
+
+.info-card h3 {
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+    .panels {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        min-height: 260px;
+        padding: 30px;
+    }
+
+    .keyword {
+        opacity: 1;
+        transform: none;
+    }
+
+    .landing {
+        padding: 50px 6%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h2>My First Website</h2>
-    </header>
+<!-- LANDING PAGE -->
 
-    <main>
-        <h1>Hello, World! 👋</h1>
+<section class="landing" id="home">
 
-        <p>Welcome to my very first website.</p>
+    <h1 class="brand">LEYNIANGO</h1>
 
-        <button onclick="alert('My website is working!')">
-            Click Me!
-        </button>
-    </main>
+    <p class="subtitle">
+        TWO SIDES, ONE IDENTITY.
+    </p>
+
+    <div class="panels">
+
+        <div class="panel professional"
+             role="button" tabindex="0"
+             onclick="openProfile('professional')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfile('professional')}">
+
+            <span class="number">01 / THE PROFESSIONAL</span>
+
+            <h2>Beyond the Screen.</h2>
+
+            <p>
+                My professional journey, experience,
+                skills, and achievements.
+            </p>
+
+            <span class="keyword">
+                KEYWORD: PROFESSIONAL
+            </span>
+
+            <span class="enter">EXPLORE PROFILE →</span>
+
+        </div>
+
+        <div class="panel gaming"
+             role="button" tabindex="0"
+             onclick="openProfile('gaming')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfile('gaming')}">
+
+            <span class="number">02 / THE GAMER</span>
+
+            <h2>Beyond the Game.</h2>
+
+            <p>
+                My gaming journey, streaming life,
+                content, and favorite games.
+            </p>
+
+            <span class="keyword">
+                KEYWORD: GAMER
+            </span>
+
+            <span class="enter">ENTER GAMING WORLD →</span>
+
+        </div>
+
+    </div>
 
     <footer>
-        © 2026 My First Website
+        © 2026 LEYNIANGO · TWO SIDES, ONE IDENTITY
     </footer>
+
+</section>
+
+
+<!-- PROFESSIONAL PAGE -->
+
+<section class="profile professional-page" id="professional">
+
+    <button class="back" onclick="goHome()">
+        ← Back to Home
+    </button>
+
+    <p class="number">01 / PROFESSIONAL IDENTITY</p>
+
+    <h1>LeyNiango.</h1>
+
+    <p class="intro">
+        Welcome to my professional space.
+        Here you'll discover my background,
+        experience, skills, and professional journey.
+    </p>
+
+    <div class="profile-content">
+
+        <div class="info-card">
+            <h3>About Me</h3>
+            <p>
+                A brief introduction about my
+                professional background.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Experience</h3>
+            <p>
+                My work experience, responsibilities,
+                and professional achievements.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Education</h3>
+            <p>
+                My academic background and
+                educational qualifications.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Skills</h3>
+            <p>
+                My professional skills,
+                competencies, and expertise.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- GAMING PAGE -->
+
+<section class="profile gaming-page" id="gaming">
+
+    <button class="back" onclick="goHome()">
+        ← Back to Home
+    </button>
+
+    <p class="number">02 / GAMER & STREAMER IDENTITY</p>
+
+    <h1>Welcome to My Gaming World.</h1>
+
+    <p class="intro">
+        Outside the professional world,
+        I'm a gamer and content creator.
+        This is where gaming, entertainment,
+        and creativity come together.
+    </p>
+
+    <div class="profile-content">
+
+        <div class="info-card">
+            <h3>My Games</h3>
+            <p>
+                Valorant, Deadlock, Once Human,
+                and other games I enjoy.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Streaming</h3>
+            <p>
+                My streaming journey,
+                live content, and gaming sessions.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Highlights</h3>
+            <p>
+                My favorite clips, memorable plays,
+                and gaming moments.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Social Media</h3>
+            <p>
+                Find me across my gaming
+                and content creation platforms.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+function openProfile(type) {
+
+    document.getElementById('home').style.display = 'none';
+
+    document.getElementById('professional').classList.remove('active');
+    document.getElementById('gaming').classList.remove('active');
+
+    const selected = document.getElementById(type);
+
+    selected.classList.add('active');
+
+    window.scrollTo(0, 0);
+
+}
+
+function goHome() {
+
+    document.getElementById('professional').classList.remove('active');
+    document.getElementById('gaming').classList.remove('active');
+
+    document.getElementById('home').style.display = 'flex';
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
 
 </body>
 </html>
