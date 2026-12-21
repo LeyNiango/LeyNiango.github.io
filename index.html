@@ -4,238 +4,402 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LeyNiango | Two Sides, One Identity</title>
+<title>LeyNiango — Two Sides, One Identity</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080b18;
+    --panel: #11172a;
+    --text: #f4f6ff;
+    --muted: #9ba5bd;
+    --blue: #54a8ff;
+    --purple: #a78bfa;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #080b14;
-    color: white;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 button {
     font: inherit;
 }
 
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-blue {
+    background: var(--blue);
+    top: -200px;
+    left: -150px;
+}
+
+.glow-purple {
+    background: var(--purple);
+    bottom: -250px;
+    right: -150px;
+}
+
+header {
+    width: 100%;
+    padding: 28px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
 .landing {
-    min-height: 100vh;
+    min-height: 85vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 50px 7%;
+    padding: 50px 8% 90px;
     text-align: center;
-    transition: opacity .5s, transform .5s;
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.brand {
-    font-size: clamp(36px, 6vw, 65px);
-    letter-spacing: 5px;
-    font-weight: 800;
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.landing h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 6vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    max-width: 850px;
+    margin-bottom: 22px;
+}
+
+.landing h1 span {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 .subtitle {
-    color: #9ca3af;
-    margin-top: 12px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 540px;
     margin-bottom: 55px;
-    letter-spacing: 2px;
 }
 
 .panels {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
     width: 100%;
     max-width: 1050px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
 }
 
 .panel {
-    min-height: 370px;
-    border: 1px solid #ffffff20;
-    border-radius: 20px;
-    padding: 40px;
+    min-height: 330px;
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+    padding: 38px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
+    justify-content: space-between;
     text-align: left;
     cursor: pointer;
-    transition: transform .35s, border .35s, box-shadow .35s;
     position: relative;
     overflow: hidden;
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
 }
 
-.professional {
-    background: linear-gradient(145deg, #142b4a, #0c1426);
+.panel:hover {
+    transform: translateY(-9px);
 }
 
-.gaming {
-    background: linear-gradient(145deg, #38205c, #130e25);
+.panel.professional:hover {
+    border-color: var(--blue);
+    background: linear-gradient(145deg, rgba(84,168,255,0.14), rgba(255,255,255,0.02));
 }
 
-.panel:hover,
-.panel:focus-visible {
-    transform: translateY(-10px);
-    outline: none;
+.panel.creator:hover {
+    border-color: var(--purple);
+    background: linear-gradient(145deg, rgba(167,139,250,0.14), rgba(255,255,255,0.02));
 }
 
-.professional:hover,
-.professional:focus-visible {
-    border-color: #60a5fa;
-    box-shadow: 0 15px 50px #2563eb30;
-}
-
-.gaming:hover,
-.gaming:focus-visible {
-    border-color: #c084fc;
-    box-shadow: 0 15px 50px #9333ea30;
-}
-
-.number {
-    font-size: 13px;
+.panel-number {
+    color: var(--muted);
+    font-size: 12px;
     letter-spacing: 3px;
-    color: #a5b4fc;
-    margin-bottom: 15px;
 }
 
 .panel h2 {
-    font-size: clamp(24px, 3vw, 34px);
-    margin-bottom: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(27px, 3vw, 39px);
+    margin: 20px 0 12px;
+}
+
+.professional h2 {
+    color: var(--blue);
+}
+
+.creator h2 {
+    color: var(--purple);
 }
 
 .panel p {
-    color: #cbd5e1;
+    color: var(--muted);
     line-height: 1.7;
+    max-width: 360px;
+    font-size: 14px;
+}
+
+.panel-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 35px;
 }
 
 .keyword {
-    margin-top: 25px;
-    opacity: 0;
-    transform: translateY(12px);
-    transition: .35s;
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 11px;
     letter-spacing: 2px;
+    color: white;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: 0.3s ease;
 }
 
-.panel:hover .keyword,
-.panel:focus-visible .keyword {
+.panel:hover .keyword {
     opacity: 1;
     transform: translateY(0);
 }
 
-.enter {
-    margin-top: 22px;
-    padding: 12px 20px;
-    border: 1px solid #ffffff60;
-    border-radius: 30px;
-    color: white;
-    background: #ffffff10;
-}
-
-.panel:hover .enter {
-    background: #ffffff20;
-}
-
-footer {
-    margin-top: 50px;
-    color: #64748b;
+.explore {
     font-size: 12px;
+    font-weight: 700;
     letter-spacing: 1px;
 }
 
-/* Identity pages */
+.professional .explore {
+    color: var(--blue);
+}
 
-.profile {
+.creator .explore {
+    color: var(--purple);
+}
+
+.hint {
+    color: #68728b;
+    font-size: 12px;
+    margin-top: 28px;
+}
+
+/* PROFILE PAGES */
+
+.profile-page {
     display: none;
-    min-height: 100vh;
-    padding: 45px 8%;
-    animation: appear .6s ease;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 40px 8% 100px;
+    opacity: 0;
+    transform: translateY(20px);
 }
 
-.profile.active {
+.profile-page.active {
     display: block;
+    animation: pageEnter 0.6s ease forwards;
 }
 
-.professional-page {
-    background: linear-gradient(140deg, #101e35, #080b14);
-}
-
-.gaming-page {
-    background: linear-gradient(140deg, #25143d, #080b14);
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
+@keyframes pageEnter {
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-.back {
+.back-button {
     background: transparent;
-    color: white;
-    border: 1px solid #ffffff50;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--muted);
+    padding: 11px 18px;
     border-radius: 30px;
-    padding: 11px 20px;
     cursor: pointer;
-    margin-bottom: 70px;
+    margin-bottom: 55px;
+    transition: 0.3s ease;
 }
 
-.profile h1 {
-    font-size: clamp(35px, 6vw, 60px);
-    margin-bottom: 15px;
+.back-button:hover {
+    color: white;
+    border-color: white;
+    transform: translateX(-4px);
 }
 
-.profile .intro {
-    color: #cbd5e1;
-    font-size: 18px;
+.profile-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.professional-page .profile-label {
+    color: var(--blue);
+}
+
+.creator-page .profile-label {
+    color: var(--purple);
+}
+
+.profile-page h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.profile-intro {
+    color: var(--muted);
     line-height: 1.8;
     max-width: 650px;
+    margin-bottom: 55px;
 }
 
-.profile-content {
-    margin-top: 65px;
+.section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+    margin-bottom: 45px;
 }
 
 .info-card {
-    background: #ffffff0c;
-    border: 1px solid #ffffff20;
-    padding: 28px;
-    border-radius: 15px;
+    background: var(--panel);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 27px;
+    border-radius: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.25);
 }
 
 .info-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
     margin-bottom: 12px;
 }
 
 .info-card p {
-    color: #cbd5e1;
-    line-height: 1.7;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: rgba(84,168,255,0.1);
+    color: var(--blue);
+    border: 1px solid rgba(84,168,255,0.2);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.creator-page .tag {
+    background: rgba(167,139,250,0.1);
+    color: var(--purple);
+    border-color: rgba(167,139,250,0.2);
+}
+
+footer {
+    text-align: center;
+    color: #66708a;
+    font-size: 12px;
+    padding: 30px 15px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* MOBILE */
+
 @media (max-width: 700px) {
+    header {
+        padding: 23px 6%;
+    }
+
+    .header-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .landing {
+        padding: 60px 6%;
+    }
+
+    .landing h1 {
+        letter-spacing: -2px;
+    }
+
     .panels {
         grid-template-columns: 1fr;
     }
 
     .panel {
-        min-height: 260px;
-        padding: 30px;
+        min-height: 270px;
+        padding: 28px;
     }
 
     .keyword {
@@ -243,8 +407,12 @@ footer {
         transform: none;
     }
 
-    .landing {
-        padding: 50px 6%;
+    .profile-page {
+        padding: 30px 6% 70px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -252,214 +420,370 @@ footer {
 
 <body>
 
-<!-- LANDING PAGE -->
+<div class="background-glow glow-blue"></div>
+<div class="background-glow glow-purple"></div>
 
-<section class="landing" id="home">
+<header>
+    <div class="logo">Ley<span>Niango.</span></div>
+    <div class="header-label">Personal Portfolio</div>
+</header>
 
-    <h1 class="brand">LEYNIANGO</h1>
+<main>
 
-    <p class="subtitle">
-        TWO SIDES, ONE IDENTITY.
-    </p>
+    <!-- LANDING PAGE -->
 
-    <div class="panels">
+    <section class="landing" id="landing">
 
-        <div class="panel professional"
-             role="button" tabindex="0"
-             onclick="openProfile('professional')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfile('professional')}">
+        <div class="eyebrow">WELCOME TO MY WORLD</div>
 
-            <span class="number">01 / THE PROFESSIONAL</span>
+        <h1>
+            Two Sides.<br>
+            <span>One Identity.</span>
+        </h1>
 
-            <h2>Beyond the Screen.</h2>
+        <p class="subtitle">
+            Different passions, different experiences, but all part of who I am.
+            Choose a side and get to know me.
+        </p>
 
-            <p>
-                My professional journey, experience,
-                skills, and achievements.
-            </p>
+        <div class="panels">
 
-            <span class="keyword">
-                KEYWORD: PROFESSIONAL
-            </span>
+            <!-- PROFESSIONAL PANEL -->
 
-            <span class="enter">EXPLORE PROFILE →</span>
+            <div class="panel professional"
+                 onclick="openProfile('professional')">
+
+                <div class="panel-number">01 / THE PROFESSIONAL</div>
+
+                <div>
+                    <h2>Beyond the Title.</h2>
+                    <p>
+                        My professional journey, work experience,
+                        education, skills, and the things I continue to learn.
+                    </p>
+                </div>
+
+                <div class="panel-bottom">
+                    <span class="keyword">KEYWORD: PROFESSIONAL</span>
+                    <span class="explore">EXPLORE PROFILE →</span>
+                </div>
+
+            </div>
+
+            <!-- CONTENT CREATOR PANEL -->
+
+            <div class="panel creator"
+                 onclick="openProfile('creator')">
+
+                <div class="panel-number">02 / THE CREATOR</div>
+
+                <div>
+                    <h2>Beyond the Ordinary.</h2>
+                    <p>
+                        My creative journey, digital content,
+                        livestreams, and the communities I build.
+                    </p>
+                </div>
+
+                <div class="panel-bottom">
+                    <span class="keyword">KEYWORD: CONTENT CREATOR</span>
+                    <span class="explore">EXPLORE CREATOR WORLD →</span>
+                </div>
+
+            </div>
 
         </div>
 
-        <div class="panel gaming"
-             role="button" tabindex="0"
-             onclick="openProfile('gaming')"
-             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProfile('gaming')}">
+        <p class="hint">HOVER TO DISCOVER · CLICK TO EXPLORE</p>
 
-            <span class="number">02 / THE GAMER</span>
+    </section>
 
-            <h2>Beyond the Game.</h2>
 
-            <p>
-                My gaming journey, streaming life,
-                content, and favorite games.
-            </p>
+    <!-- PROFESSIONAL PROFILE -->
 
-            <span class="keyword">
-                KEYWORD: GAMER
-            </span>
+    <section class="profile-page professional-page" id="professional">
 
-            <span class="enter">ENTER GAMING WORLD →</span>
+        <button class="back-button" onclick="goBack()">← Back to Home</button>
+
+        <div class="profile-label">01 / PROFESSIONAL IDENTITY</div>
+
+        <h1>Building My<br>Professional Journey.</h1>
+
+        <p class="profile-intro">
+            Hello! I'm LeyNiango. I'm continuously developing my
+            professional skills, gaining experience, and exploring
+            opportunities where I can contribute, learn, and grow.
+        </p>
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="cards">
+
+            <div class="info-card">
+                <h3>Who I Am</h3>
+                <p>
+                    A motivated individual with a background in
+                    Business Administration and Financial Management.
+                    I value responsibility, organization, teamwork,
+                    and continuous improvement.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>What I Do</h3>
+                <p>
+                    I work on administrative, management, and
+                    content-related responsibilities while continuing
+                    to develop my professional capabilities.
+                </p>
+            </div>
 
         </div>
 
-    </div>
+        <h2 class="section-title">Experience</h2>
 
-    <footer>
-        © 2026 LEYNIANGO · TWO SIDES, ONE IDENTITY
-    </footer>
+        <div class="cards">
 
-</section>
+            <div class="info-card">
+                <h3>Team Management</h3>
+                <p>
+                    Experience managing a reviewer team, coordinating
+                    responsibilities, monitoring performance, and
+                    helping maintain quality standards.
+                </p>
+            </div>
 
+            <div class="info-card">
+                <h3>Administrative Work</h3>
+                <p>
+                    Experience with organizing information,
+                    handling tasks, coordinating activities,
+                    and supporting daily operations.
+                </p>
+            </div>
 
-<!-- PROFESSIONAL PAGE -->
-
-<section class="profile professional-page" id="professional">
-
-    <button class="back" onclick="goHome()">
-        ← Back to Home
-    </button>
-
-    <p class="number">01 / PROFESSIONAL IDENTITY</p>
-
-    <h1>LeyNiango.</h1>
-
-    <p class="intro">
-        Welcome to my professional space.
-        Here you'll discover my background,
-        experience, skills, and professional journey.
-    </p>
-
-    <div class="profile-content">
-
-        <div class="info-card">
-            <h3>About Me</h3>
-            <p>
-                A brief introduction about my
-                professional background.
-            </p>
         </div>
 
-        <div class="info-card">
-            <h3>Experience</h3>
-            <p>
-                My work experience, responsibilities,
-                and professional achievements.
-            </p>
+        <h2 class="section-title">Education</h2>
+
+        <div class="cards">
+
+            <div class="info-card">
+                <h3>Bachelor's Degree</h3>
+                <p>
+                    Bachelor of Science in Business Administration
+                    Major in Financial Management.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Continuous Learning</h3>
+                <p>
+                    Interested in developing new skills through
+                    online courses, practical experience, and
+                    self-directed learning.
+                </p>
+            </div>
+
         </div>
 
-        <div class="info-card">
-            <h3>Education</h3>
-            <p>
-                My academic background and
-                educational qualifications.
-            </p>
+        <h2 class="section-title">Skills & Interests</h2>
+
+        <div class="tags">
+            <span class="tag">Team Management</span>
+            <span class="tag">Communication</span>
+            <span class="tag">Administrative Support</span>
+            <span class="tag">Organization</span>
+            <span class="tag">Google Sheets</span>
+            <span class="tag">Data Analysis</span>
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Leadership</span>
         </div>
 
-        <div class="info-card">
-            <h3>Skills</h3>
-            <p>
-                My professional skills,
-                competencies, and expertise.
-            </p>
+    </section>
+
+
+    <!-- CONTENT CREATOR PROFILE -->
+
+    <section class="profile-page creator-page" id="creator">
+
+        <button class="back-button" onclick="goBack()">← Back to Home</button>
+
+        <div class="profile-label">02 / CONTENT CREATOR IDENTITY</div>
+
+        <h1>Welcome to My<br>Creative World.</h1>
+
+        <p class="profile-intro">
+            I'm a content creator passionate about creating digital
+            content, gaming, livestreaming, and building communities.
+            This is where I share my creativity, experiences,
+            and the things I enjoy doing.
+        </p>
+
+        <h2 class="section-title">My Content</h2>
+
+        <div class="cards">
+
+            <div class="info-card">
+                <h3>Gaming Content</h3>
+                <p>
+                    Gaming moments, funny clips, highlights,
+                    gameplay experiences, and memorable moments
+                    from the games I play.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Creative Content</h3>
+                <p>
+                    Short-form videos, entertaining posts,
+                    creative ideas, and other content that
+                    reflects my personality.
+                </p>
+            </div>
+
         </div>
 
-    </div>
+        <h2 class="section-title">Platforms & Social Media</h2>
 
-</section>
+        <div class="cards">
 
+            <div class="info-card">
+                <h3>TikTok</h3>
+                <p>
+                    Short videos, gaming highlights, and
+                    entertaining content.
+                    <br><br>
+                    <a href="https://www.tiktok.com/@whattheyelly"
+                       target="_blank"
+                       style="color:var(--purple);text-decoration:none;">
+                       Visit TikTok →
+                    </a>
+                </p>
+            </div>
 
-<!-- GAMING PAGE -->
+            <div class="info-card">
+                <h3>Facebook</h3>
+                <p>
+                    Updates, videos, gaming content, and
+                    community interaction.
+                    <br><br>
+                    <a href="https://www.facebook.com/whattheyelly"
+                       target="_blank"
+                       style="color:var(--purple);text-decoration:none;">
+                       Visit Facebook →
+                    </a>
+                </p>
+            </div>
 
-<section class="profile gaming-page" id="gaming">
+            <div class="info-card">
+                <h3>Twitch</h3>
+                <p>
+                    Livestreaming gameplay, interacting with
+                    viewers, and sharing live experiences.
+                    <br><br>
+                    <a href="https://www.twitch.tv/whattheyelly"
+                       target="_blank"
+                       style="color:var(--purple);text-decoration:none;">
+                       Visit Twitch →
+                    </a>
+                </p>
+            </div>
 
-    <button class="back" onclick="goHome()">
-        ← Back to Home
-    </button>
+            <div class="info-card">
+                <h3>My Community</h3>
+                <p>
+                    Building connections, sharing experiences,
+                    and creating a welcoming space for people
+                    who enjoy the same things.
+                </p>
+            </div>
 
-    <p class="number">02 / GAMER & STREAMER IDENTITY</p>
-
-    <h1>Welcome to My Gaming World.</h1>
-
-    <p class="intro">
-        Outside the professional world,
-        I'm a gamer and content creator.
-        This is where gaming, entertainment,
-        and creativity come together.
-    </p>
-
-    <div class="profile-content">
-
-        <div class="info-card">
-            <h3>My Games</h3>
-            <p>
-                Valorant, Deadlock, Once Human,
-                and other games I enjoy.
-            </p>
         </div>
 
-        <div class="info-card">
-            <h3>Streaming</h3>
-            <p>
-                My streaming journey,
-                live content, and gaming sessions.
-            </p>
+        <h2 class="section-title">Games I Play</h2>
+
+        <div class="tags">
+            <span class="tag">Valorant</span>
+            <span class="tag">Mobile Legends: Bang Bang</span>
+            <span class="tag">Deadlock</span>
+            <span class="tag">Once Human</span>
+            <span class="tag">Other Games</span>
         </div>
 
-        <div class="info-card">
-            <h3>Highlights</h3>
-            <p>
-                My favorite clips, memorable plays,
-                and gaming moments.
-            </p>
+        <br><br>
+
+        <h2 class="section-title">What I Create</h2>
+
+        <div class="cards">
+
+            <div class="info-card">
+                <h3>Livestreams</h3>
+                <p>
+                    Live gameplay, spontaneous moments,
+                    audience interaction, and community fun.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Highlights & Projects</h3>
+                <p>
+                    Memorable gameplay clips, creative experiments,
+                    content projects, and personal milestones.
+                </p>
+            </div>
+
         </div>
 
-        <div class="info-card">
-            <h3>Social Media</h3>
-            <p>
-                Find me across my gaming
-                and content creation platforms.
-            </p>
-        </div>
+    </section>
 
-    </div>
+</main>
 
-</section>
+<footer>
+    © 2026 LeyNiango. All rights reserved.
+</footer>
 
 
 <script>
+function openProfile(profile) {
 
-function openProfile(type) {
+    const landing = document.getElementById('landing');
+    const professional = document.getElementById('professional');
+    const creator = document.getElementById('creator');
 
-    document.getElementById('home').style.display = 'none';
+    landing.style.display = 'none';
 
-    document.getElementById('professional').classList.remove('active');
-    document.getElementById('gaming').classList.remove('active');
+    professional.classList.remove('active');
+    creator.classList.remove('active');
 
-    const selected = document.getElementById(type);
+    if (profile === 'professional') {
+        professional.classList.add('active');
+    }
 
-    selected.classList.add('active');
+    if (profile === 'creator') {
+        creator.classList.add('active');
+    }
 
-    window.scrollTo(0, 0);
-
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
 
-function goHome() {
+function goBack() {
 
     document.getElementById('professional').classList.remove('active');
-    document.getElementById('gaming').classList.remove('active');
+    document.getElementById('creator').classList.remove('active');
 
-    document.getElementById('home').style.display = 'flex';
+    const landing = document.getElementById('landing');
 
-    window.scrollTo(0, 0);
+    landing.style.display = 'flex';
 
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
-
 </script>
 
 </body>
